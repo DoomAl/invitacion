@@ -18,8 +18,8 @@
 <meta property="og:site_name" content="Banco Mediolanum">
 <meta property="og:title" content="El arte de decidir · Domingo 17 de enero, 18:00 h">
 <meta property="og:description" content="Teatre Municipal Mónaco, Onda. Confirma tu asistencia con tu enlace personal.">
-<meta property="og:image" content="https://TUUSUARIO.github.io/invitacion/og.jpg">
-<meta property="og:image:secure_url" content="https://TUUSUARIO.github.io/invitacion/og.jpg">
+<meta property="og:image" content="https://DoomAl.github.io/invitacion/og.jpg">
+<meta property="og:image:secure_url" content="https://DoomAl.github.io/invitacion/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -37,14 +37,13 @@
 <body>
 <div class="box" id="msg">Abriendo tu invitación…</div>
 <script>
-  var FORM_URL = 'https://script.google.com/macros/s/PEGA_AQUI_TU_ID/exec';
+  var FORM_URL = 'https://script.google.com/macros/s/AKfycbxAdumtuwBeHNzq5ubBYw04Gb3QJWREyBkNZEV-fTRvLQkGEU7TXFizLUd_zlwv8Dma/exec';
 
   var t = new URLSearchParams(location.search).get('t') || '';
   var box = document.getElementById('msg');
   if (/^[a-f0-9]{32}$/.test(t)) {
     var target = FORM_URL + '?t=' + t;
     location.replace(target);
-    // Por si el navegador bloquea la redirección automática:
     setTimeout(function () {
       box.textContent = '';
       var a = document.createElement('a');
