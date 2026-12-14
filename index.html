@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>El arte de decidir · Confirma tu asistencia</title>
+
+<!--
+  ===================== CONFIGURACIÓN (2 cambios) =====================
+  1) PAGE_URL abajo, en og:image y og:image:secure_url (3 sitios):
+     la dirección de esta página en GitHub Pages, p. ej. https://tuusuario.github.io/invitacion/
+  2) FORM_URL, más abajo en el código: la URL de la aplicación web de Apps Script (termina en /exec)
+  =====================================================================
+-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Banco Mediolanum">
+<meta property="og:title" content="El arte de decidir · Domingo 17 de enero, 18:00 h">
+<meta property="og:description" content="Teatre Municipal Mónaco, Onda. Confirma tu asistencia con tu enlace personal.">
+<meta property="og:image" content="https://TUUSUARIO.github.io/invitacion/og.jpg">
+<meta property="og:image:secure_url" content="https://TUUSUARIO.github.io/invitacion/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cartel del evento El arte de decidir">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  html, body { margin:0; height:100%; }
+  body { display:flex; align-items:center; justify-content:center; background:#0d1f3c url(poster.jpg) center top / cover no-repeat;
+         font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#fff; }
+  .box { background:rgba(13,31,60,.85); padding:20px 24px; border-radius:14px; max-width:420px; margin:16px; text-align:center; }
+  a { color:#fff; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="box" id="msg">Abriendo tu invitación…</div>
+<script>
+  var FORM_URL = 'https://script.google.com/macros/s/PEGA_AQUI_TU_ID/exec';
+
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var box = document.getElementById('msg');
+  if (/^[a-f0-9]{32}$/.test(t)) {
+    var target = FORM_URL + '?t=' + t;
+    location.replace(target);
+    // Por si el navegador bloquea la redirección automática:
+    setTimeout(function () {
+      box.textContent = '';
+      var a = document.createElement('a');
+      a.href = target;
+      a.textContent = 'Pulsa aquí para abrir tu invitación';
+      box.appendChild(a);
+    }, 2500);
+  } else {
+    box.textContent = 'Este enlace no está completo. Abre de nuevo el enlace que recibiste por WhatsApp.';
+  }
+</script>
+<noscript><div class="box">Activa JavaScript para abrir tu invitación.</div></noscript>
+</body>
+</html>
